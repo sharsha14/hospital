@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedWin India Hospital – Advanced Healthcare</title>
+  <meta name="description" content="MedWin India Hospital provides world-class healthcare with experienced doctors across India. Book appointments online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --primary: #1d72f5;
+      --primary-fg: #ffffff;
+      --secondary: #2e7d52;
+      --secondary-fg: #ffffff;
+      --foreground: #1c2533;
+      --muted: #6b7a8f;
+      --card: #ffffff;
+      --border: #d4dce8;
+      --input-border: #d4dce8;
+      --ring: #1d72f5;
+      --topbar-bg: #1e3040;
+      --navbar-bg: #243646;
+      --navbar-fg: #ffffff;
+      --section-light: #f4faf6;
+      --section-dark: #1a2d3e;
+      --bg: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--foreground);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: 'Poppins', sans-serif; cursor: pointer; border: none; }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+      to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-20px); filter: blur(4px); }
+      to   { opacity: 1; transform: translateX(0);     filter: blur(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(20px);  filter: blur(4px); }
+      to   { opacity: 1; transform: translateX(0);     filter: blur(0); }
+    }
+    .anim-up   { animation: fadeInUp   0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .anim-left { animation: fadeInLeft 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .anim-right{ animation: fadeInRight 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .opacity-0 { opacity: 0; }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 { font-size: clamp(22px, 3.5vw, 32px); font-weight: 700; }
+    .section-header h2 span { color: var(--primary); }
+    .text-primary { color: var(--primary); }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 32px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 6px;
+      transition: filter 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 32px;
+      border: 2px solid #fff;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .btn-outline:active { transform: scale(0.97); }
+
+    /* ============================================================
+       TOP BAR
+    ============================================================ */
+    #topbar {
+      background: var(--topbar-bg);
+      color: #fff;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+    #topbar .inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #topbar a, #topbar span {
+      display: flex; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.2s;
+    }
+    #topbar a:hover { color: var(--primary); }
+    #topbar svg { flex-shrink: 0; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: sticky;
+      top: 0; z-index: 1000;
+      background: var(--navbar-bg);
+      color: var(--navbar-fg);
+      transition: box-shadow 0.3s;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+    #navbar .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .nav-logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+    @media (min-width: 1024px) { .nav-links { display: flex; } }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-auth {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    @media (min-width: 1024px) { .nav-auth { display: flex; } }
+    .nav-auth a { color: rgba(255,255,255,0.85); transition: color 0.2s; }
+    .nav-auth a:hover { color: var(--primary); }
+    .nav-hamburger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      background: none;
+      color: #fff;
+    }
+    @media (min-width: 1024px) { .nav-hamburger { display: none; } }
+    #mobile-menu {
+      display: none;
+      background: var(--navbar-bg);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px 16px;
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu a {
+      display: block;
+      padding: 10px 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255,255,255,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    #mobile-menu a:hover { color: var(--primary); }
+    #mobile-menu .mob-auth {
+      display: flex; gap: 16px;
+      padding-top: 12px;
+      font-size: 13px;
+    }
+    #mobile-menu .mob-auth a { border: none; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #home {
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26, 45, 62, 0.82);
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 760px;
+      padding: 40px 16px;
+    }
+    .hero-content h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero-content p { color: rgba(255,255,255,0.75); margin-bottom: 32px; font-size: 15px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+    /* ============================================================
+       APPOINTMENT FORM (floating card)
+    ============================================================ */
+    #appointment {
+      position: relative;
+      z-index: 20;
+      margin-top: -64px;
+      padding: 0 16px 40px;
+    }
+    .appt-card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+      padding: 40px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .appt-card h2 { font-size: 26px; font-weight: 700; margin-bottom: 28px; }
+    .appt-card h2 span { color: var(--primary); }
+    .appt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 768px) { .appt-grid { grid-template-columns: repeat(3, 1fr); } }
+    .appt-grid .span2 { grid-column: span 1; }
+    @media (min-width: 768px) { .appt-grid .span2 { grid-column: span 2; } }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--foreground);
+      outline: none;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px rgba(29,114,245,0.15);
+    }
+    .appt-submit {
+      margin-top: 8px;
+      padding: 12px 32px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 6px;
+      transition: filter 0.2s, transform 0.1s;
+    }
+    .appt-submit:hover { filter: brightness(1.1); }
+    .appt-submit:active { transform: scale(0.97); }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about { padding: 80px 0; background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+    .about-text h2 { font-size: clamp(22px, 3.5vw, 30px); font-weight: 700; margin-bottom: 20px; }
+    .about-text h2 span { color: var(--primary); }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 15px; }
+    .about-img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+      min-height: 320px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #bcd4f0, #90b8e8);
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services { padding: 80px 0; background: var(--section-light); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 640px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+    .service-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.13); transform: translateY(-4px); }
+    .service-num { font-size: 40px; font-weight: 800; color: rgba(29,114,245,0.18); transition: color 0.3s; }
+    .service-card:hover .service-num { color: rgba(29,114,245,0.4); }
+    .service-card h3 { font-size: 17px; font-weight: 600; margin: 8px 0 10px; }
+    .service-card p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .service-card a { font-size: 13px; font-weight: 500; color: var(--primary); }
+    .service-card a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       DOCTORS (horizontal scroll)
+    ============================================================ */
+    #doctors { padding: 80px 0; background: var(--bg); }
+    .doctors-scroll-wrap { position: relative; }
+    .doctors-scroll {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .doctors-scroll::-webkit-scrollbar { display: none; }
+    .doctor-card {
+      flex-shrink: 0;
+      width: 220px;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+      scroll-snap-align: center;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .doctor-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.13); transform: translateY(-4px); }
+    .doctor-img {
+      width: 100%; height: 240px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #c8d8f0, #8ab0de);
+      transition: transform 0.5s;
+      display: block;
+      font-size: 72px;
+      text-align: center;
+      line-height: 240px;
+    }
+    .doctor-card:hover .doctor-img { transform: scale(1.06); }
+    .doctor-img-wrap { overflow: hidden; }
+    .doctor-info { padding: 16px; text-align: center; }
+    .doctor-info h4 { font-weight: 600; font-size: 15px; color: var(--foreground); }
+    .doctor-info p { font-size: 13px; color: var(--primary); }
+    .scroll-btn {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: filter 0.2s, transform 0.1s;
+      z-index: 5;
+    }
+    .scroll-btn:hover { filter: brightness(1.1); }
+    .scroll-btn:active { transform: translateY(-50%) scale(0.94); }
+    .scroll-btn.left  { left: -16px; }
+    .scroll-btn.right { right: -16px; }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials { padding: 80px 0; background: var(--section-dark); color: #fff; }
+    #testimonials .section-header h2 { color: #fff; }
+    #testimonials .section-header h2 span { color: var(--primary); }
+    .testi-body { min-height: 220px; }
+    .testi-slide { animation: fadeInUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .testi-stars { display: flex; justify-content: center; gap: 4px; margin-bottom: 16px; }
+    .testi-stars span { color: var(--primary); font-size: 18px; }
+    .testi-name { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .testi-text { color: rgba(255,255,255,0.65); font-size: 15px; line-height: 1.7; max-width: 680px; margin: 0 auto; }
+    .testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+    .testi-dot {
+      width: 12px; height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, width 0.3s;
+    }
+    .testi-dot.active { background: var(--primary); width: 32px; }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { padding: 80px 0; background: var(--bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--foreground);
+      outline: none;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      margin-bottom: 16px;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px rgba(29,114,245,0.15);
+    }
+    .contact-form textarea { resize: none; }
+    .contact-form .btn-send {
+      padding: 12px 32px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      transition: filter 0.2s, transform 0.1s;
+    }
+    .contact-form .btn-send:hover { filter: brightness(1.1); }
+    .contact-form .btn-send:active { transform: scale(0.97); }
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .contact-info-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(29,114,245,0.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-info-icon svg { color: var(--primary); }
+    .contact-info-item h4 { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+    .contact-info-item p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    #newsletter { padding: 56px 16px; background: var(--primary); }
+    #newsletter .inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    #newsletter h3 { font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: #fff; margin-bottom: 8px; }
+    #newsletter p { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    @media (min-width: 480px) { .newsletter-form { flex-direction: row; } }
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+    .newsletter-form input:focus { box-shadow: 0 0 0 3px rgba(255,255,255,0.3); }
+    .newsletter-form button {
+      padding: 12px 28px;
+      background: var(--secondary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 6px;
+      transition: filter 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover { filter: brightness(1.1); }
+    .newsletter-form button:active { transform: scale(0.97); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { background: var(--section-dark); color: #fff; padding: 64px 0 32px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+    .footer-col h4 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-col p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 10px;
+    }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; }
+    .footer-socials { display: flex; gap: 12px; margin-top: 8px; }
+    .footer-social {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .footer-social:hover { background: var(--primary); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-to-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 9999;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(29,114,245,0.4);
+      opacity: 0; pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #back-to-top:hover { filter: brightness(1.1); }
+
+    /* ============================================================
+       RESPONSIVE UTILITIES
+    ============================================================ */
+    @media (max-width: 480px) {
+      .appt-card { padding: 24px 16px; }
+      .scroll-btn.left  { left: 0; }
+      .scroll-btn.right { right: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP BAR
+============================================================ -->
+<div id="topbar">
+  <div class="container inner">
+    <a href="tel:+919876543210">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .9h3a2 2 0 012 1.72 17.43 17.43 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 17.43 17.43 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      Call : +91 9876543210
+    </a>
+    <a href="mailto:support@medwinindia.com">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+      support@medwinindia.com
+    </a>
+    <span>
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Hyderabad, India
+    </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="nav-logo">MEDWIN</a>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Treatment</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+
+    <div class="nav-auth">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
+    </div>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <svg id="icon-menu" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="icon-close" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu">
+    <a href="#home" class="mob-link">Home</a>
+    <a href="#about" class="mob-link">About</a>
+    <a href="#services" class="mob-link">Treatment</a>
+    <a href="#doctors" class="mob-link">Doctors</a>
+    <a href="#testimonials" class="mob-link">Testimonials</a>
+    <a href="#contact" class="mob-link">Contact Us</a>
+    <div class="mob-auth">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content opacity-0" id="hero-content">
+    <h1>Advanced Healthcare for Every Indian Family</h1>
+    <p>Providing world-class treatment with experienced doctors across India.</p>
+    <div class="hero-btns">
+      <a href="#appointment" class="btn-primary">Book Appointment</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     APPOINTMENT FORM
+============================================================ -->
+<section id="appointment">
+  <div class="appt-card opacity-0" id="appt-card">
+    <h2>Book <span>Appointment</span></h2>
+    <div class="appt-grid">
+      <div class="field">
+        <label>Name</label>
+        <input type="text" placeholder="Your Name" id="appt-name" />
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input type="tel" placeholder="+91 XXXXXXXXXX" />
+      </div>
+      <div class="field">
+        <label>Department</label>
+        <select>
+          <option>General Medicine</option>
+          <option>Cardiology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>Emergency Care</option>
+          <option>Diagnostics</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" />
+      </div>
+      <div class="field span2">
+        <label>Message</label>
+        <input type="text" placeholder="Your Message" />
+      </div>
+    </div>
+    <button class="appt-submit" style="margin-top:20px;" onclick="submitAppt()">Book Appointment</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text opacity-0" id="about-text">
+        <h2>About <span>Hospital</span></h2>
+        <p>MedWin India Hospital is a state-of-the-art multi-specialty healthcare facility committed to providing compassionate, world-class medical care. With cutting-edge technology and a team of renowned specialists, we serve millions of families across India.</p>
+        <p>From preventive health check-ups to complex surgical procedures, our hospital offers comprehensive services under one roof with 24/7 emergency support and modern diagnostic labs.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:8px;">Read More</a>
+      </div>
+      <div class="opacity-0" id="about-img" style="animation-delay:0.15s;">
+        <img
+          src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80"
+          alt="Hospital Interior"
+          class="about-img"
+          onerror="this.style.display='none'"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES / TREATMENT
+============================================================ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header opacity-0" id="services-header">
+      <h2>Hospital <span>Treatment</span></h2>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <div class="service-card opacity-0">
+        <div class="service-num">01</div>
+        <h3>General Medicine</h3>
+        <p>Comprehensive primary care for adults including diagnosis, treatment, and prevention of common illnesses and chronic conditions.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="service-card opacity-0" style="animation-delay:0.08s;">
+        <div class="service-num">02</div>
+        <h3>Cardiology</h3>
+        <p>Advanced cardiac care with state-of-the-art catheterization labs, bypass surgery, and heart failure management programs.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="service-card opacity-0" style="animation-delay:0.16s;">
+        <div class="service-num">03</div>
+        <h3>Orthopedics</h3>
+        <p>Expert bone and joint care including joint replacement, sports medicine, spine surgery, and trauma management.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="service-card opacity-0" style="animation-delay:0.24s;">
+        <div class="service-num">04</div>
+        <h3>Pediatrics</h3>
+        <p>Dedicated child healthcare from newborn care to adolescent medicine with round-the-clock pediatric emergency services.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="service-card opacity-0" style="animation-delay:0.32s;">
+        <div class="service-num">05</div>
+        <h3>Emergency Care</h3>
+        <p>24/7 emergency department equipped with trauma care, critical care units, and rapid response teams for life-saving interventions.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="service-card opacity-0" style="animation-delay:0.40s;">
+        <div class="service-num">06</div>
+        <h3>Diagnostics</h3>
+        <p>Full-service diagnostic lab with MRI, CT scan, digital X-ray, ultrasound, and comprehensive blood-work facilities.</p>
+        <a href="#">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DOCTORS
+============================================================ -->
+<section id="doctors">
+  <div class="container">
+    <div class="section-header opacity-0" id="doctors-header">
+      <h2>Our <span>Doctors</span></h2>
+    </div>
+    <div class="doctors-scroll-wrap">
+      <button class="scroll-btn left" onclick="scrollDoctors(-1)" aria-label="Previous">&#8249;</button>
+      <div class="doctors-scroll" id="doctors-scroll">
+        <!-- Doctor cards -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Arjun Reddy" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👨‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Arjun Reddy</h4><p>Cardiologist</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Dr. Priya Sharma" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👩‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Priya Sharma</h4><p>Pediatrician</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80" alt="Dr. Rahul Verma" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👨‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Rahul Verma</h4><p>Orthopedic</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Ananya Patel" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👩‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Ananya Patel</h4><p>Neurologist</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&q=80" alt="Dr. Kiran Kumar" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👨‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Kiran Kumar</h4><p>General Physician</p></div>
+        </div>
+        <!-- Duplicate for scroll feel -->
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Arjun Reddy" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👨‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Arjun Reddy</h4><p>Cardiologist</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Dr. Priya Sharma" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👩‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Priya Sharma</h4><p>Pediatrician</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80" alt="Dr. Rahul Verma" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👨‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Rahul Verma</h4><p>Orthopedic</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Ananya Patel" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👩‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Ananya Patel</h4><p>Neurologist</p></div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&q=80" alt="Dr. Kiran Kumar" class="doctor-img" onerror="this.outerHTML='<div class=\'doctor-img\'>👨‍⚕️</div>'" />
+          </div>
+          <div class="doctor-info"><h4>Dr. Kiran Kumar</h4><p>General Physician</p></div>
+        </div>
+      </div>
+      <button class="scroll-btn right" onclick="scrollDoctors(1)" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials">
+  <div class="container" style="text-align:center;">
+    <div class="section-header opacity-0" id="testi-header">
+      <h2>Our <span>Testimonials</span></h2>
+    </div>
+    <div class="testi-body" id="testi-body">
+      <!-- populated by JS -->
+    </div>
+    <div class="testi-dots" id="testi-dots"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header opacity-0" id="contact-header">
+      <h2>Get In <span>Touch</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form opacity-0" id="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Your Email" />
+        <input type="text" placeholder="Subject" />
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button class="btn-send" onclick="submitContact()">SEND</button>
+      </div>
+      <div class="opacity-0" id="contact-info" style="animation-delay:0.15s;">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Address</h4>
+            <p>MedWin India Hospital, HITEC City, Hyderabad, Telangana 500081, India</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .9h3a2 2 0 012 1.72 17.43 17.43 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 17.43 17.43 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 9876543210</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p>support@medwinindia.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER
+============================================================ -->
+<section id="newsletter">
+  <div class="inner opacity-0" id="newsletter-inner">
+    <h3>Subscribe to Our Newsletter</h3>
+    <p>Get the latest health tips and hospital updates delivered to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email" />
+      <button onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Address</h4>
+        <ul>
+          <li class="footer-contact-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            HITEC City, Hyderabad, India
+          </li>
+          <li class="footer-contact-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .9h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +91 9876543210
+          </li>
+          <li class="footer-contact-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            support@medwinindia.com
+          </li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#doctors">Doctors</a></li>
+          <li><a href="#services">Treatment</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help &amp; Support</h4>
+        <p>We are committed to providing 24/7 support for all patients and families. Contact us for any queries regarding treatment, billing, or appointments.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Connected</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:12px;">Follow us for health tips and hospital updates.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">F</a>
+          <a href="#" class="footer-social">T</a>
+          <a href="#" class="footer-social">I</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 MedWin India Hospital. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8679;</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ── Testimonials Data ── */
+  const testimonials = [
+    { name: "Rohit Gupta",  text: "The doctors provided excellent care and the hospital facilities were outstanding. I felt safe and well-looked after throughout my treatment." },
+    { name: "Sneha Iyer",   text: "Exceptional medical care from start to finish. The nursing staff was incredibly attentive and the treatment was highly effective." },
+    { name: "Vikram Joshi", text: "World-class healthcare at affordable prices. Dr. Arjun Reddy saved my life with his expertise in cardiac surgery. Truly grateful." },
+    { name: "Kavya Nair",   text: "The pediatric department is fantastic. My children receive the best care every visit. Highly recommend MedWin India to all families." },
+  ];
+
+  let testiIdx = 0;
+  let testiTimer;
+
+  function renderTesti(idx) {
+    const t = testimonials[idx];
+    const body = document.getElementById('testi-body');
+    body.innerHTML = `
+      <div class="testi-slide">
+        <div class="testi-stars">${'<span>★</span>'.repeat(5)}</div>
+        <div class="testi-name">${t.name}</div>
+        <p class="testi-text">"${t.text}"</p>
+      </div>`;
+    document.querySelectorAll('.testi-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+    });
+  }
+
+  function initTesti() {
+    const dotsEl = document.getElementById('testi-dots');
+    testimonials.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'testi-dot' + (i === 0 ? ' active' : '');
+      btn.addEventListener('click', () => { clearInterval(testiTimer); testiIdx = i; renderTesti(i); startTesti(); });
+      dotsEl.appendChild(btn);
+    });
+    renderTesti(0);
+    startTesti();
+  }
+
+  function startTesti() {
+    testiTimer = setInterval(() => { testiIdx = (testiIdx + 1) % testimonials.length; renderTesti(testiIdx); }, 5000);
+  }
+
+  /* ── Doctors Scroll ── */
+  function scrollDoctors(dir) {
+    document.getElementById('doctors-scroll').scrollBy({ left: dir * 260, behavior: 'smooth' });
+  }
+
+  /* ── Navbar Scroll ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 400);
+  });
+
+  /* ── Mobile Menu ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const menu = document.getElementById('mobile-menu');
+    const open = menu.classList.toggle('open');
+    document.getElementById('icon-menu').style.display  = open ? 'none' : 'block';
+    document.getElementById('icon-close').style.display = open ? 'block' : 'none';
+  });
+  document.querySelectorAll('.mob-link').forEach(l => {
+    l.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.getElementById('icon-menu').style.display  = 'block';
+      document.getElementById('icon-close').style.display = 'none';
+    });
+  });
+
+  /* ── Scroll Reveal ── */
+  const revealMap = {
+    'hero-content': 'anim-up',
+    'appt-card':    'anim-up',
+    'about-text':   'anim-left',
+    'about-img':    'anim-right',
+    'services-header': 'anim-up',
+    'doctors-header':  'anim-up',
+    'testi-header':    'anim-up',
+    'contact-header':  'anim-up',
+    'contact-form':    'anim-left',
+    'contact-info':    'anim-right',
+    'newsletter-inner':'anim-up',
+  };
+
+  const serviceCards = document.querySelectorAll('.service-card');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const cls = revealMap[el.id];
+      if (cls) { el.classList.remove('opacity-0'); el.classList.add(cls); }
+      else if (el.classList.contains('service-card')) {
+        el.classList.remove('opacity-0'); el.classList.add('anim-up');
+      }
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.12 });
+
+  Object.keys(revealMap).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+  serviceCards.forEach(c => obs.observe(c));
+
+  /* ── Form Handlers ── */
+  function submitAppt() {
+    const name = document.getElementById('appt-name').value.trim();
+    if (!name) { alert('Please enter your name.'); return; }
+    alert(`Thank you, ${name}! Your appointment request has been received. Our team will contact you shortly to confirm.`);
+  }
+
+  function submitContact() {
+    alert('Thank you for reaching out! We will get back to you within 24 hours.');
+  }
+
+  function subscribeNewsletter() {
+    alert('Thank you for subscribing! You will receive our latest health tips and updates.');
+  }
+
+  /* ── Init ── */
+  initTesti();
+</script>
+</body>
+</html>
